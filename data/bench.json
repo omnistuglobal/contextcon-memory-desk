@@ -1,0 +1,8 @@
+{
+ "incidents": 40,
+ "with_memory_tokens": 78000,
+ "without_memory_tokens": 168000,
+ "saved_pct": 53.6,
+ "reuse_hits": 25,
+ "backend": "meko"
+}
