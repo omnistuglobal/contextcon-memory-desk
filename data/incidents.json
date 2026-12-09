@@ -1,0 +1,282 @@
+[
+ {
+  "id": "INC-033",
+  "service": "search-api",
+  "symptom": "search returns empty",
+  "root_cause": "bad feature flag rollout",
+  "fix": "roll back flag search_v2 to 0 percent"
+ },
+ {
+  "id": "INC-023",
+  "service": "orders-db",
+  "symptom": "orders timing out",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-005",
+  "service": "edge-proxy",
+  "symptom": "intermittent 502",
+  "root_cause": "DNS TTL misconfig",
+  "fix": "set TTL to 60s and flush resolvers"
+ },
+ {
+  "id": "INC-022",
+  "service": "payments-gw",
+  "symptom": "ssl errors on payments",
+  "root_cause": "expired TLS cert",
+  "fix": "rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "id": "INC-013",
+  "service": "search-api",
+  "symptom": "search returns empty",
+  "root_cause": "bad feature flag rollout",
+  "fix": "roll back flag search_v2 to 0 percent"
+ },
+ {
+  "id": "INC-018",
+  "service": "billing-sync",
+  "symptom": "401 from vendor",
+  "root_cause": "expired API token",
+  "fix": "rotate token in vault and redeploy"
+ },
+ {
+  "id": "INC-025",
+  "service": "static-assets",
+  "symptom": "stale js bundle",
+  "root_cause": "CDN cache poisoning",
+  "fix": "purge cache and add vary header"
+ },
+ {
+  "id": "INC-037",
+  "service": "orders-db",
+  "symptom": "db wait spikes",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-009",
+  "service": "users-db",
+  "symptom": "column missing",
+  "root_cause": "bad schema migration",
+  "fix": "revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "id": "INC-002",
+  "service": "orders-db",
+  "symptom": "orders timing out",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-027",
+  "service": "ingest-worker",
+  "symptom": "ingest stalled",
+  "root_cause": "disk full on log volume",
+  "fix": "expand volume and enable log rotation"
+ },
+ {
+  "id": "INC-001",
+  "service": "payments-gw",
+  "symptom": "handshake failures",
+  "root_cause": "expired TLS cert",
+  "fix": "rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "id": "INC-007",
+  "service": "email-svc",
+  "symptom": "backlog alerts",
+  "root_cause": "queue consumer lag",
+  "fix": "scale consumers to 6 and fix poison message"
+ },
+ {
+  "id": "INC-008",
+  "service": "billing-sync",
+  "symptom": "401 from vendor",
+  "root_cause": "expired API token",
+  "fix": "rotate token in vault and redeploy"
+ },
+ {
+  "id": "INC-040",
+  "service": "users-db",
+  "symptom": "column missing",
+  "root_cause": "bad schema migration",
+  "fix": "revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "id": "INC-026",
+  "service": "email-svc",
+  "symptom": "emails delayed",
+  "root_cause": "queue consumer lag",
+  "fix": "scale consumers to 6 and fix poison message"
+ },
+ {
+  "id": "INC-006",
+  "service": "session-svc",
+  "symptom": "OOMKilled pods",
+  "root_cause": "memory leak in cache layer",
+  "fix": "pin client lib 2.4.1 and restart rolling"
+ },
+ {
+  "id": "INC-014",
+  "service": "ingest-worker",
+  "symptom": "ingest stalled",
+  "root_cause": "disk full on log volume",
+  "fix": "expand volume and enable log rotation"
+ },
+ {
+  "id": "INC-028",
+  "service": "users-db",
+  "symptom": "login errors",
+  "root_cause": "bad schema migration",
+  "fix": "revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "id": "INC-004",
+  "service": "ingest-worker",
+  "symptom": "worker crashloop",
+  "root_cause": "disk full on log volume",
+  "fix": "expand volume and enable log rotation"
+ },
+ {
+  "id": "INC-031",
+  "service": "orders-db",
+  "symptom": "db wait spikes",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-035",
+  "service": "ingest-worker",
+  "symptom": "write failures",
+  "root_cause": "disk full on log volume",
+  "fix": "expand volume and enable log rotation"
+ },
+ {
+  "id": "INC-029",
+  "service": "edge-proxy",
+  "symptom": "stale upstream",
+  "root_cause": "DNS TTL misconfig",
+  "fix": "set TTL to 60s and flush resolvers"
+ },
+ {
+  "id": "INC-015",
+  "service": "edge-proxy",
+  "symptom": "intermittent 502",
+  "root_cause": "DNS TTL misconfig",
+  "fix": "set TTL to 60s and flush resolvers"
+ },
+ {
+  "id": "INC-036",
+  "service": "orders-db",
+  "symptom": "db wait spikes",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-011",
+  "service": "payments-gw",
+  "symptom": "checkout 500s",
+  "root_cause": "expired TLS cert",
+  "fix": "rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "id": "INC-032",
+  "service": "edge-proxy",
+  "symptom": "region failover slow",
+  "root_cause": "DNS TTL misconfig",
+  "fix": "set TTL to 60s and flush resolvers"
+ },
+ {
+  "id": "INC-017",
+  "service": "email-svc",
+  "symptom": "queue depth rising",
+  "root_cause": "queue consumer lag",
+  "fix": "scale consumers to 6 and fix poison message"
+ },
+ {
+  "id": "INC-010",
+  "service": "static-assets",
+  "symptom": "stale js bundle",
+  "root_cause": "CDN cache poisoning",
+  "fix": "purge cache and add vary header"
+ },
+ {
+  "id": "INC-019",
+  "service": "users-db",
+  "symptom": "login errors",
+  "root_cause": "bad schema migration",
+  "fix": "revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "id": "INC-003",
+  "service": "search-api",
+  "symptom": "relevance dropped",
+  "root_cause": "bad feature flag rollout",
+  "fix": "roll back flag search_v2 to 0 percent"
+ },
+ {
+  "id": "INC-034",
+  "service": "static-assets",
+  "symptom": "stale js bundle",
+  "root_cause": "CDN cache poisoning",
+  "fix": "purge cache and add vary header"
+ },
+ {
+  "id": "INC-012",
+  "service": "orders-db",
+  "symptom": "db wait spikes",
+  "root_cause": "connection pool exhausted",
+  "fix": "raise pool max to 80 and add idle timeout"
+ },
+ {
+  "id": "INC-016",
+  "service": "session-svc",
+  "symptom": "latency creep",
+  "root_cause": "memory leak in cache layer",
+  "fix": "pin client lib 2.4.1 and restart rolling"
+ },
+ {
+  "id": "INC-020",
+  "service": "static-assets",
+  "symptom": "broken css",
+  "root_cause": "CDN cache poisoning",
+  "fix": "purge cache and add vary header"
+ },
+ {
+  "id": "INC-024",
+  "service": "static-assets",
+  "symptom": "broken css",
+  "root_cause": "CDN cache poisoning",
+  "fix": "purge cache and add vary header"
+ },
+ {
+  "id": "INC-039",
+  "service": "ingest-worker",
+  "symptom": "write failures",
+  "root_cause": "disk full on log volume",
+  "fix": "expand volume and enable log rotation"
+ },
+ {
+  "id": "INC-038",
+  "service": "payments-gw",
+  "symptom": "ssl errors on payments",
+  "root_cause": "expired TLS cert",
+  "fix": "rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "id": "INC-030",
+  "service": "search-api",
+  "symptom": "search 404s",
+  "root_cause": "bad feature flag rollout",
+  "fix": "roll back flag search_v2 to 0 percent"
+ },
+ {
+  "id": "INC-021",
+  "service": "users-db",
+  "symptom": "column missing",
+  "root_cause": "bad schema migration",
+  "fix": "revert migration 0042 and re-run with lock timeout"
+ }
+]
