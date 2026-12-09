@@ -7,12 +7,23 @@ from langgraph.graph import StateGraph, END
 class S(TypedDict, total=False):
     incident: dict; recalled: Optional[str]; cause: str; fix: str; approved: bool; trace: list
 
-def llm(prompt, model="gemini-3.8-flash"):
+MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash", "gemma-4-26b-a4b-it"]
+
+def llm(prompt, model=None, tries=2):
+    """Free tier gets 503 under load: retry with backoff and fall back across models."""
+    import time
     key = os.environ.get("GEMINI_API_KEY") or open(os.path.expanduser("~/secrets/gemini_key")).read().strip()
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-        {"Content-Type": "application/json", "x-goog-api-key": key})
-    return json.load(urllib.request.urlopen(req, timeout=60))["candidates"][0]["content"]["parts"][0]["text"].strip()
+    last = None
+    for m in ([model] if model else MODELS):
+        for k in range(tries):
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+                {"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                return json.load(urllib.request.urlopen(req, timeout=25))["candidates"][0]["content"]["parts"][0]["text"].strip()
+            except Exception as e:
+                last = e; time.sleep(2 * (k + 1))
+    raise RuntimeError(f"all models failed: {last}")
 
 def build(memory, ask=llm):
     def t(s, agent, action, why, ev=None): s.setdefault("trace", []).append({"agent": agent, "action": action, "why": why, "evidence": ev})
