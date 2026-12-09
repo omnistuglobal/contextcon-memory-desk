@@ -1,0 +1,1122 @@
+[
+ {
+  "t": 1796841195.9444091,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=search-api symptom=search returns empty",
+  "evidence": null
+ },
+ {
+  "t": 1796841197.044111,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841197.0441134,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "roll back flag search_v2 to 0 percent",
+  "evidence": null
+ },
+ {
+  "t": 1796841197.0441139,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841197.5402956,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=orders timing out",
+  "evidence": null
+ },
+ {
+  "t": 1796841198.470075,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841198.470077,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841198.4700773,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841199.0390954,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=edge-proxy symptom=intermittent 502",
+  "evidence": null
+ },
+ {
+  "t": 1796841199.570026,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841199.5700285,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "set TTL to 60s and flush resolvers",
+  "evidence": null
+ },
+ {
+  "t": 1796841199.5700288,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841200.049084,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=payments-gw symptom=ssl errors on payments",
+  "evidence": null
+ },
+ {
+  "t": 1796841200.8308742,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "Incident INC-001: checkout 500s were caused by an expired TLS cert on payments-gw; fix: rotate cert via cert-manager, restart gw pods."
+ },
+ {
+  "t": 1796841200.830876,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate cert via cert-manager, restart gateway pods",
+  "evidence": null
+ },
+ {
+  "t": 1796841200.8308766,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841201.3327882,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=search-api symptom=search returns empty",
+  "evidence": null
+ },
+ {
+  "t": 1796841202.5409343,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841202.5409365,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "roll back flag search_v2 to 0 percent",
+  "evidence": null
+ },
+ {
+  "t": 1796841202.540937,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841203.0425675,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=billing-sync symptom=401 from vendor",
+  "evidence": null
+ },
+ {
+  "t": 1796841203.8637805,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841203.8637824,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate token in vault and redeploy",
+  "evidence": null
+ },
+ {
+  "t": 1796841203.863783,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841204.3867745,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=static-assets symptom=stale js bundle",
+  "evidence": null
+ },
+ {
+  "t": 1796841205.2045615,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841205.2045634,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "purge cache and add vary header",
+  "evidence": null
+ },
+ {
+  "t": 1796841205.2045639,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841205.7474964,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=db wait spikes",
+  "evidence": null
+ },
+ {
+  "t": 1796841206.6147008,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "orders-db orders timing out: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+ },
+ {
+  "t": 1796841206.6147034,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841206.6147037,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841207.0870392,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=users-db symptom=column missing",
+  "evidence": null
+ },
+ {
+  "t": 1796841208.0412273,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841208.0412297,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "revert migration 0042 and re-run with lock timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841208.0412304,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841208.5629766,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=orders timing out",
+  "evidence": null
+ },
+ {
+  "t": 1796841209.4212055,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "orders-db db wait spikes: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+ },
+ {
+  "t": 1796841209.4212077,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841209.4212084,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841209.9448624,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=ingest-worker symptom=ingest stalled",
+  "evidence": null
+ },
+ {
+  "t": 1796841210.7956564,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841210.7956588,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "expand volume and enable log rotation",
+  "evidence": null
+ },
+ {
+  "t": 1796841210.795659,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841211.3773363,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=payments-gw symptom=handshake failures",
+  "evidence": null
+ },
+ {
+  "t": 1796841212.256531,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "payments-gw ssl errors on payments: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "t": 1796841212.256533,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate cert via cert-manager, restart gateway pods",
+  "evidence": null
+ },
+ {
+  "t": 1796841212.2565336,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841212.761474,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=email-svc symptom=backlog alerts",
+  "evidence": null
+ },
+ {
+  "t": 1796841213.8591075,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841213.8591096,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "scale consumers to 6 and fix poison message",
+  "evidence": null
+ },
+ {
+  "t": 1796841213.85911,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841214.3464592,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=billing-sync symptom=401 from vendor",
+  "evidence": null
+ },
+ {
+  "t": 1796841215.1544073,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841215.1544092,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate token in vault and redeploy",
+  "evidence": null
+ },
+ {
+  "t": 1796841215.1544096,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841215.6566014,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=users-db symptom=column missing",
+  "evidence": null
+ },
+ {
+  "t": 1796841216.4072568,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841216.4072592,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "revert migration 0042 and re-run with lock timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841216.4072597,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841216.9473736,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=email-svc symptom=emails delayed",
+  "evidence": null
+ },
+ {
+  "t": 1796841217.76522,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "email-svc backlog alerts: root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+ },
+ {
+  "t": 1796841217.765222,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "scale consumers to 6 and fix poison message",
+  "evidence": null
+ },
+ {
+  "t": 1796841217.7652225,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841218.264549,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=session-svc symptom=OOMKilled pods",
+  "evidence": null
+ },
+ {
+  "t": 1796841219.0977132,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841219.0977156,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "pin client lib 2.4.1 and restart rolling",
+  "evidence": null
+ },
+ {
+  "t": 1796841219.0977163,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841219.6815865,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=ingest-worker symptom=ingest stalled",
+  "evidence": null
+ },
+ {
+  "t": 1796841220.6197474,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841220.6197495,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "expand volume and enable log rotation",
+  "evidence": null
+ },
+ {
+  "t": 1796841220.6197498,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841221.1657584,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=users-db symptom=login errors",
+  "evidence": null
+ },
+ {
+  "t": 1796841221.9829178,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "users-db column missing: root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "t": 1796841221.9829202,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "revert migration 0042 and re-run with lock timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841221.9829204,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841222.477951,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=ingest-worker symptom=worker crashloop",
+  "evidence": null
+ },
+ {
+  "t": 1796841223.2050173,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "ingest-worker ingest stalled: root cause disk full on log volume; fix: expand volume and enable log rotation"
+ },
+ {
+  "t": 1796841223.2050197,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "expand volume and enable log rotation",
+  "evidence": null
+ },
+ {
+  "t": 1796841223.2050202,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841223.6892169,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=db wait spikes",
+  "evidence": null
+ },
+ {
+  "t": 1796841224.421955,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "orders-db orders timing out: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+ },
+ {
+  "t": 1796841224.421957,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841224.4219575,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841224.9067183,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=ingest-worker symptom=write failures",
+  "evidence": null
+ },
+ {
+  "t": 1796841225.6787255,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "ingest-worker ingest stalled: root cause disk full on log volume; fix: expand volume and enable log rotation"
+ },
+ {
+  "t": 1796841225.6787279,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "expand volume and enable log rotation",
+  "evidence": null
+ },
+ {
+  "t": 1796841225.6787288,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841226.1596856,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=edge-proxy symptom=stale upstream",
+  "evidence": null
+ },
+ {
+  "t": 1796841226.8686883,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "edge-proxy intermittent 502: root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+ },
+ {
+  "t": 1796841226.868691,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "set TTL to 60s and flush resolvers",
+  "evidence": null
+ },
+ {
+  "t": 1796841226.8686914,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841227.379637,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=edge-proxy symptom=intermittent 502",
+  "evidence": null
+ },
+ {
+  "t": 1796841227.9072056,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "edge-proxy stale upstream: root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+ },
+ {
+  "t": 1796841227.9072082,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "set TTL to 60s and flush resolvers",
+  "evidence": null
+ },
+ {
+  "t": 1796841227.9072087,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841228.4131362,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=db wait spikes",
+  "evidence": null
+ },
+ {
+  "t": 1796841229.2465274,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "orders-db orders timing out: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+ },
+ {
+  "t": 1796841229.2465296,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841229.24653,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841229.7160194,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=payments-gw symptom=checkout 500s",
+  "evidence": null
+ },
+ {
+  "t": 1796841230.5461953,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "Incident INC-001: checkout 500s were caused by an expired TLS cert on payments-gw; fix: rotate cert via cert-manager, restart gw pods."
+ },
+ {
+  "t": 1796841230.546197,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate cert via cert-manager, restart gateway pods",
+  "evidence": null
+ },
+ {
+  "t": 1796841230.5461972,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841231.0213106,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=edge-proxy symptom=region failover slow",
+  "evidence": null
+ },
+ {
+  "t": 1796841231.8712196,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "edge-proxy intermittent 502: root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+ },
+ {
+  "t": 1796841231.8712213,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "set TTL to 60s and flush resolvers",
+  "evidence": null
+ },
+ {
+  "t": 1796841231.8712218,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841232.3775127,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=email-svc symptom=queue depth rising",
+  "evidence": null
+ },
+ {
+  "t": 1796841233.1560066,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "email-svc emails delayed: root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+ },
+ {
+  "t": 1796841233.1560094,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "scale consumers to 6 and fix poison message",
+  "evidence": null
+ },
+ {
+  "t": 1796841233.15601,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841233.7747076,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=static-assets symptom=stale js bundle",
+  "evidence": null
+ },
+ {
+  "t": 1796841234.6559958,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841234.6559992,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "purge cache and add vary header",
+  "evidence": null
+ },
+ {
+  "t": 1796841234.6559997,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841235.1220102,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=users-db symptom=login errors",
+  "evidence": null
+ },
+ {
+  "t": 1796841236.0763772,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "users-db column missing: root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "t": 1796841236.0763793,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "revert migration 0042 and re-run with lock timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841236.0763795,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841236.6223671,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=search-api symptom=relevance dropped",
+  "evidence": null
+ },
+ {
+  "t": 1796841237.5333562,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "search-api search returns empty: root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+ },
+ {
+  "t": 1796841237.5333583,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "roll back flag search_v2 to 0 percent",
+  "evidence": null
+ },
+ {
+  "t": 1796841237.5333586,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841238.0412445,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=static-assets symptom=stale js bundle",
+  "evidence": null
+ },
+ {
+  "t": 1796841238.7485015,
+  "agent": "investigator",
+  "action": "investigate",
+  "why": "no usable memory, full investigation",
+  "evidence": null
+ },
+ {
+  "t": 1796841238.7485042,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "purge cache and add vary header",
+  "evidence": null
+ },
+ {
+  "t": 1796841238.7485044,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841239.316252,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=orders-db symptom=db wait spikes",
+  "evidence": null
+ },
+ {
+  "t": 1796841240.079297,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "orders-db orders timing out: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+ },
+ {
+  "t": 1796841240.079299,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "raise pool max to 80 and add idle timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841240.0792992,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841240.583282,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=session-svc symptom=latency creep",
+  "evidence": null
+ },
+ {
+  "t": 1796841241.3975115,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "session-svc OOMKilled pods: root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+ },
+ {
+  "t": 1796841241.3975134,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "pin client lib 2.4.1 and restart rolling",
+  "evidence": null
+ },
+ {
+  "t": 1796841241.3975139,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841242.03343,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=static-assets symptom=broken css",
+  "evidence": null
+ },
+ {
+  "t": 1796841242.8298707,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header"
+ },
+ {
+  "t": 1796841242.8298728,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "purge cache and add vary header",
+  "evidence": null
+ },
+ {
+  "t": 1796841242.829873,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841243.3617873,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=static-assets symptom=broken css",
+  "evidence": null
+ },
+ {
+  "t": 1796841244.2152212,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header"
+ },
+ {
+  "t": 1796841244.215224,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "purge cache and add vary header",
+  "evidence": null
+ },
+ {
+  "t": 1796841244.2152245,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841244.7531323,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=ingest-worker symptom=write failures",
+  "evidence": null
+ },
+ {
+  "t": 1796841245.6864822,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "ingest-worker ingest stalled: root cause disk full on log volume; fix: expand volume and enable log rotation"
+ },
+ {
+  "t": 1796841245.6864839,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "expand volume and enable log rotation",
+  "evidence": null
+ },
+ {
+  "t": 1796841245.6864843,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841246.2639654,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=payments-gw symptom=ssl errors on payments",
+  "evidence": null
+ },
+ {
+  "t": 1796841247.1891704,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "payments-gw checkout 500s: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+ },
+ {
+  "t": 1796841247.1891725,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "rotate cert via cert-manager, restart gateway pods",
+  "evidence": null
+ },
+ {
+  "t": 1796841247.1891727,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841247.7105184,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=search-api symptom=search 404s",
+  "evidence": null
+ },
+ {
+  "t": 1796841248.5502317,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "search-api search returns empty: root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+ },
+ {
+  "t": 1796841248.5502343,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "roll back flag search_v2 to 0 percent",
+  "evidence": null
+ },
+ {
+  "t": 1796841248.5502348,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ },
+ {
+  "t": 1796841249.10846,
+  "agent": "triage",
+  "action": "classify",
+  "why": "service=users-db symptom=column missing",
+  "evidence": null
+ },
+ {
+  "t": 1796841249.89243,
+  "agent": "investigator",
+  "action": "reuse",
+  "why": "prior incident matched on service and symptom",
+  "evidence": "users-db login errors: root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout"
+ },
+ {
+  "t": 1796841249.8924322,
+  "agent": "fixer",
+  "action": "apply",
+  "why": "revert migration 0042 and re-run with lock timeout",
+  "evidence": null
+ },
+ {
+  "t": 1796841249.8924327,
+  "agent": "reviewer",
+  "action": "approve",
+  "why": "fix matches known root cause",
+  "evidence": null
+ }
+]
