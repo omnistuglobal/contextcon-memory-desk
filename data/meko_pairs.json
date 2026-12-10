@@ -1,0 +1,246 @@
+{
+ "incidents": [
+  "INC-0001",
+  "INC-0002",
+  "INC-0003",
+  "INC-0004",
+  "INC-0005",
+  "INC-0006",
+  "INC-0007",
+  "INC-0008",
+  "INC-0009",
+  "INC-0010",
+  "INC-0011",
+  "INC-0012",
+  "INC-0013",
+  "INC-0014",
+  "INC-0015",
+  "INC-0016",
+  "INC-0017",
+  "INC-0018",
+  "INC-0019",
+  "INC-0020",
+  "INC-0021",
+  "INC-0022",
+  "INC-0023",
+  "INC-0024",
+  "INC-0025",
+  "INC-0026",
+  "INC-0027",
+  "INC-0028",
+  "INC-0029",
+  "INC-0030",
+  "INC-0031",
+  "INC-0032",
+  "INC-0033",
+  "INC-0034",
+  "INC-0035",
+  "INC-0036",
+  "INC-0037",
+  "INC-0038",
+  "INC-0039",
+  "INC-0040"
+ ],
+ "pairs": [
+  {
+   "q": "edge-proxy 502 bursts every minute",
+   "text": "edge-proxy intermittent 502: root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers",
+   "score": 0.6661583131030222
+  },
+  {
+   "q": "static-assets stale js bundle",
+   "text": "static-assets broken css: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.593167367074391
+  },
+  {
+   "q": "ml-serving cuda init error",
+   "text": "ml-serving model fails to load: root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image",
+   "score": 0.6241599574300687
+  },
+  {
+   "q": "payments-gw certificate expired warnings",
+   "text": "payments-gw ssl errors on payments: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods",
+   "score": 0.6752699210307312
+  },
+  {
+   "q": "api-gateway pods scale up and down",
+   "text": "api-gateway latency saw tooth: root cause autoscaler flapping; fix: widen stabilization window to 5m",
+   "score": 0.6187659768562409
+  },
+  {
+   "q": "auth-svc cpu pegged during peak sign-ins",
+   "text": "payments-gw partners throttled: root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket",
+   "score": 0.48859048560326457
+  },
+  {
+   "q": "ml-serving checksum mismatch in logs",
+   "text": "ml-serving model fails to load: root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image",
+   "score": 0.519706190844973
+  },
+  {
+   "q": "static-assets slow asset loads worldwide",
+   "text": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.6039309907695338
+  },
+  {
+   "q": "report-job scheduled time shifted",
+   "text": "report-job duplicate reports: root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule",
+   "score": 0.6588018927251633
+  },
+  {
+   "q": "search-api search returns empty",
+   "text": "search-api search 404s: root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent",
+   "score": 0.5428098178048891
+  },
+  {
+   "q": "email-svc backlog alerts",
+   "text": "email-svc emails delayed: root cause queue consumer lag; fix: scale consumers to 6 and fix poison message",
+   "score": 0.6307383885234665
+  },
+  {
+   "q": "static-assets cache miss ratio spike",
+   "text": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.6495514582053943
+  },
+  {
+   "q": "ml-serving model fails to load",
+   "text": "ml-serving checksum mismatch in logs: root cause model artifact corrupted; fix: re-pull artifact and verify checksum in startup",
+   "score": 0.5785413647482622
+  },
+  {
+   "q": "edge-proxy 502 bursts every minute",
+   "text": "edge-proxy intermittent 502: root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers",
+   "score": 0.6661974610379167
+  },
+  {
+   "q": "report-job duplicate reports",
+   "text": "report-job job still running when next starts: root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule",
+   "score": 0.5817120828500788
+  },
+  {
+   "q": "search-api search 404s",
+   "text": "search-api search returns empty: root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent",
+   "score": 0.579055773454346
+  },
+  {
+   "q": "api-gateway latency saw tooth",
+   "text": "api-gateway 413 on uploads: root cause wrong ingress annotation; fix: restore proxy-body-size 20m annotation",
+   "score": 0.5770780826359219
+  },
+  {
+   "q": "static-assets stale js bundle",
+   "text": "static-assets broken css: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.593196025325547
+  },
+  {
+   "q": "report-job job still running when next starts",
+   "text": "report-job duplicate reports: root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule",
+   "score": 0.6577249470338888
+  },
+  {
+   "q": "static-assets slow asset loads worldwide",
+   "text": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.6039309907695338
+  },
+  {
+   "q": "metrics-store missing last week of metrics",
+   "text": "metrics-store missing last week of metrics: root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier",
+   "score": 0.38300705577078253
+  },
+  {
+   "q": "api-gateway 413 on uploads",
+   "text": "api-gateway latency saw tooth: root cause autoscaler flapping; fix: widen stabilization window to 5m",
+   "score": 0.5730104991088208
+  },
+  {
+   "q": "static-assets origin overloaded",
+   "text": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.6159743295938273
+  },
+  {
+   "q": "edge-proxy intermittent 502",
+   "text": "edge-proxy 502 bursts every minute: root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout",
+   "score": 0.7754182959558115
+  },
+  {
+   "q": "email-svc bounces from provider",
+   "text": "email-svc emails delayed: root cause queue consumer lag; fix: scale consumers to 6 and fix poison message",
+   "score": 0.5488066987507247
+  },
+  {
+   "q": "payments-gw certificate expired warnings",
+   "text": "payments-gw ssl errors on payments: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods",
+   "score": 0.6752482462308015
+  },
+  {
+   "q": "payments-gw partners throttled",
+   "text": "payments-gw ssl errors on payments: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods",
+   "score": 0.48363917685299274
+  },
+  {
+   "q": "search-api relevance dropped",
+   "text": "search-api search returns empty: search-api search 404s: root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent",
+   "score": 0.5699673759716785
+  },
+  {
+   "q": "users-db column missing",
+   "text": "users-db login errors: root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout",
+   "score": 0.5414256924734059
+  },
+  {
+   "q": "orders-db too many clients",
+   "text": "orders-db orders timing out: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout",
+   "score": 0.6329231535086663
+  },
+  {
+   "q": "edge-proxy connection reset by peer",
+   "text": "edge-proxy 502 bursts every minute: root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout",
+   "score": 0.7268939332977395
+  },
+  {
+   "q": "ingest-worker same record retried forever",
+   "text": "ingest-worker ingest stalled: root cause disk full on log volume; fix: expand volume and enable log rotation",
+   "score": 0.5298091049805954
+  },
+  {
+   "q": "edge-proxy random 502 after idle",
+   "text": "edge-proxy 502 bursts every minute: root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout",
+   "score": 0.7715472441523585
+  },
+  {
+   "q": "orders-db db wait spikes",
+   "text": "orders-db too many clients: root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout",
+   "score": 0.6328473483631757
+  },
+  {
+   "q": "static-assets cache miss ratio spike",
+   "text": "static-assets stale js bundle: root cause CDN cache poisoning; fix: purge cache and add vary header",
+   "score": 0.6495514582053943
+  },
+  {
+   "q": "payments-gw partners throttled",
+   "text": "payments-gw ssl errors on payments: root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods",
+   "score": 0.4836800899532605
+  },
+  {
+   "q": "auth-svc invalid signature on assertion",
+   "text": "auth-svc cpu pegged during peak sign-ins: root cause password hash cost too high; fix: lower bcrypt cost to 11 and move hashing to worker pool",
+   "score": 0.5410365076099668
+  },
+  {
+   "q": "billing-sync missing field amount_due",
+   "text": "billing-sync 401 from vendor: root cause expired API token; fix: rotate token in vault and redeploy",
+   "score": 0.4623203611275657
+  },
+  {
+   "q": "email-svc emails delayed",
+   "text": "email-svc bounces from provider: root cause smtp relay blocked; fix: switch to backup relay and request unblock",
+   "score": 0.6338185468383971
+  },
+  {
+   "q": "metrics-store dashboards show gaps",
+   "text": "metrics-store missing last week of metrics: root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier",
+   "score": 0.5396507553216449
+  }
+ ]
+}

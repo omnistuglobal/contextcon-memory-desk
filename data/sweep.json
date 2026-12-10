@@ -1,0 +1,147 @@
+{
+ "n": 40,
+ "rows": [
+  {
+   "threshold": 0.3,
+   "solved_pct": 47.5,
+   "precision": 0.475,
+   "wrong": 21,
+   "tokens_per_incident": 2805,
+   "saved_pct": 33.2
+  },
+  {
+   "threshold": 0.35,
+   "solved_pct": 47.5,
+   "precision": 0.475,
+   "wrong": 21,
+   "tokens_per_incident": 2805,
+   "saved_pct": 33.2
+  },
+  {
+   "threshold": 0.4,
+   "solved_pct": 45.0,
+   "precision": 0.462,
+   "wrong": 21,
+   "tokens_per_incident": 2895,
+   "saved_pct": 31.1
+  },
+  {
+   "threshold": 0.45,
+   "solved_pct": 45.0,
+   "precision": 0.462,
+   "wrong": 21,
+   "tokens_per_incident": 2895,
+   "saved_pct": 31.1
+  },
+  {
+   "threshold": 0.5,
+   "solved_pct": 45.0,
+   "precision": 0.514,
+   "wrong": 17,
+   "tokens_per_incident": 2835,
+   "saved_pct": 32.5
+  },
+  {
+   "threshold": 0.55,
+   "solved_pct": 37.5,
+   "precision": 0.536,
+   "wrong": 13,
+   "tokens_per_incident": 3045,
+   "saved_pct": 27.5
+  },
+  {
+   "threshold": 0.6,
+   "solved_pct": 25.0,
+   "precision": 0.5,
+   "wrong": 10,
+   "tokens_per_incident": 3450,
+   "saved_pct": 17.9
+  },
+  {
+   "threshold": 0.65,
+   "solved_pct": 12.5,
+   "precision": 0.556,
+   "wrong": 4,
+   "tokens_per_incident": 3810,
+   "saved_pct": 9.3
+  },
+  {
+   "threshold": 0.7,
+   "solved_pct": 5.0,
+   "precision": 0.667,
+   "wrong": 1,
+   "tokens_per_incident": 4035,
+   "saved_pct": 3.9
+  },
+  {
+   "threshold": 0.75,
+   "solved_pct": 2.5,
+   "precision": 0.5,
+   "wrong": 1,
+   "tokens_per_incident": 4125,
+   "saved_pct": 1.8
+  },
+  {
+   "threshold": 0.8,
+   "solved_pct": 0.0,
+   "precision": null,
+   "wrong": 0,
+   "tokens_per_incident": 4200,
+   "saved_pct": 0.0
+  },
+  {
+   "threshold": 0.85,
+   "solved_pct": 0.0,
+   "precision": null,
+   "wrong": 0,
+   "tokens_per_incident": 4200,
+   "saved_pct": 0.0
+  },
+  {
+   "threshold": 0.9,
+   "solved_pct": 0.0,
+   "precision": null,
+   "wrong": 0,
+   "tokens_per_incident": 4200,
+   "saved_pct": 0.0
+  }
+ ],
+ "verified": [
+  {
+   "threshold": 0.4,
+   "gate": "score+overlap",
+   "solved_pct": 7.5,
+   "precision": 0.3,
+   "wrong": 7,
+   "tokens_per_incident": 4035,
+   "saved_pct": 3.9
+  },
+  {
+   "threshold": 0.45,
+   "gate": "score+overlap",
+   "solved_pct": 7.5,
+   "precision": 0.3,
+   "wrong": 7,
+   "tokens_per_incident": 4035,
+   "saved_pct": 3.9
+  },
+  {
+   "threshold": 0.5,
+   "gate": "score+overlap",
+   "solved_pct": 7.5,
+   "precision": 0.3,
+   "wrong": 7,
+   "tokens_per_incident": 4035,
+   "saved_pct": 3.9
+  },
+  {
+   "threshold": 0.55,
+   "gate": "score+overlap",
+   "solved_pct": 7.5,
+   "precision": 0.333,
+   "wrong": 6,
+   "tokens_per_incident": 4020,
+   "saved_pct": 4.3
+  }
+ ]
+}
