@@ -71,8 +71,9 @@ Findings:
 ## Dashboard
 
 `docs/` holds a generated static site: `explain.html` (one decision, step by step, with a picker; built by `desk/trace.py`), `index.html` (conditions, cumulative token curve, per-root-cause table, gate calibration),
-`incidents.html` (every incident with its decision, filterable), `memory.html` (memory inspector: stored text, which team stored it,
-which later incidents recalled it) and `explain.html` (why the desk made one decision). Regenerate with `python3 desk/site.py`.
+`incidents.html` (every incident with its decision, filterable) and `memory.html` (memory inspector: stored text, which team
+stored it, which later incidents recalled it). Regenerate with `python3 desk/site.py`, and the trace page with
+`python3 desk/trace.py`.
 
 ## Meko context: knowledge and artifacts (`desk/memocontext.py`, `desk/desk2.py`)
 
@@ -91,6 +92,11 @@ Measured on the same 40 incidents, `python3 desk/eval3.py --n 40`:
 | full context, no lesson filter | 35.0% | 0.350 | 26 | 3,330 | 20.7% |
 | full context, lesson filter | 47.5% | 0.475 | 21 | 2,805 | 33.2% |
 | full context, lesson filter, floor 0.65 | 20.0% | 0.889 | 1 | 3,495 | 16.8% |
+
+Why 40 incidents and not 200: in this condition every incident is a live Meko round trip (`conversation_create`,
+`context_search`, `memory_add`, `memory_promote`, `artifact_put`, `conversation_add_message`, `track_token_usage`), about
+2.7 seconds each, so the Meko run is bounded at 40. The desk-only harness covers 200 incidents (`data/eval2.json`). That
+is a measurement-cost limit, stated rather than hidden.
 
 The honest result: the richer context is **worse at reuse** than plain memory search until candidates are filtered to ones
 that actually state a lesson. Conversation-cache hits look exactly like the alert but carry no root cause, so they get reused
