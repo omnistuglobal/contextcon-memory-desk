@@ -8,7 +8,8 @@ Built for ContextCon. Themes: **Never Solve It Twice** and **Show Your Work**.
 [one decision explained from its trace](https://omnistuglobal.github.io/contextcon-memory-desk/explain.html) ·
 [every incident](https://omnistuglobal.github.io/contextcon-memory-desk/incidents.html) ·
 [memory inspector](https://omnistuglobal.github.io/contextcon-memory-desk/memory.html) ·
-[Meko before/after](https://omnistuglobal.github.io/contextcon-memory-desk/meko.html)
+[Meko before/after](https://omnistuglobal.github.io/contextcon-memory-desk/meko.html) ·
+[run it yourself](https://omnistuglobal.github.io/contextcon-memory-desk/run.html)
 
 If you read one page, read the trace page: it shows the alert, the `context_search` call, the score it returned,
 the floor that decided reuse or investigation, the fix, and the token cost, for any of the 40 incidents.
@@ -41,6 +42,17 @@ python3 desk/bench.py && python3 desk/explain.py
 
 ## Licence
 Apache-2.0. Uses LangGraph (MIT) and the Meko MCP service.
+
+## Run it yourself (no install, no key)
+
+[run.html](https://omnistuglobal.github.io/contextcon-memory-desk/run.html) runs the desk's decision loop in the
+browser: replay the 200 incidents ten at a time or all at once and watch the counters land on the numbers above, click
+any incident to see the four steps behind its decision, or type your own service and symptom and see the top three
+memory candidates with their scores and the 0.34 gate that decided reuse or investigate.
+
+The page is not a mock. `docs/engine.js` is `desk/eval2.py`'s lexical memory and gate, ported line for line, and
+`python3 desk/parity.py` replays the same 200 incidents through both and diffs every decision and confidence score:
+**200/200 identical, within 1e-9**, recorded in `data/parity.json` and checked by `tests/test_parity.py`.
 
 ## Results (eval set v2: 30 root causes, 18 services, 200 incidents)
 

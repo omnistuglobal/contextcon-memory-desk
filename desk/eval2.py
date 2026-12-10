@@ -10,7 +10,7 @@ TOK = lambda s: re.findall(r"[a-z0-9]+", s.lower())
 
 class Lexical:
     """TF-IDF cosine over 'service symptom'. Deterministic, offline."""
-    def __init__(self, thr=0.34): self.items, self.thr = [], thr
+    def __init__(self, thr=0.34): self.items, self.thr, self.last_score = [], thr, 0.0
     def add(self, key, text): self.items.append((key, text))
     def search(self, q):
         if not self.items: return None
@@ -23,6 +23,7 @@ class Lexical:
             kv = vec(k); kn = math.sqrt(sum(v * v for v in kv.values())) or 1
             s = sum(qv[w] * kv.get(w, 0) for w in qv) / (qn * kn)
             if s > bs: best, bs = t, s
+        self.last_score = bs
         return best if bs >= self.thr else None
 
 MEKO_LOG = []

@@ -1,0 +1,19 @@
+{
+ "n": 200,
+ "matched": 200,
+ "mismatches": [],
+ "tolerance": 1e-09,
+ "python": {
+  "tokens": 361800,
+  "solved": 136,
+  "hits": 155,
+  "solved_pct": 68.0,
+  "tokens_per_incident": 1809
+ },
+ "browser": {
+  "tokens": 361800,
+  "solved": 136,
+  "hits": 155
+ },
+ "note": "The browser page runs this same loop. Decisions and confidence scores are identical; only the display is different. Token costs are modelled constants."
+}

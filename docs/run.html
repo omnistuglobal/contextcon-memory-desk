@@ -1,0 +1,89 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Memory Desk: run it yourself</title>
+<meta name=viewport content="width=device-width,initial-scale=1"><style>
+:root{--bg:#0f1115;--card:#171a21;--line:#252a35;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#6ea8fe;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:1.2rem;align-items:center;padding:1rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+header b{font-size:1.05rem}header a{color:var(--dim);text-decoration:none;font-size:.92rem}header a.on,header a:hover{color:var(--fg)}
+main{max-width:1080px;margin:0 auto;padding:1.4rem}
+h1{font-size:1.5rem;margin:.2rem 0 .3rem}h2{font-size:1.05rem;margin:2rem 0 .6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.kpi .v{font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums}.kpi .l{color:var(--dim);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}td.n{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:.1rem .45rem;border-radius:999px;font-size:.75rem;border:1px solid var(--line)}
+.reuse{color:var(--ok);border-color:#1f4023}.investigate{color:var(--acc);border-color:#1d3557}.reuse_rejected{color:var(--bad);border-color:#4a1f1f}
+.note{color:var(--dim);font-size:.85rem}code{background:#1d2129;padding:.1rem .3rem;border-radius:4px;font-size:.85em}
+button{background:#1d2129;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer;margin:0 .4rem .4rem 0}
+button:hover{border-color:var(--acc)}button.primary{border-color:var(--acc);color:var(--acc)}
+input{width:100%;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:.3rem 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:.8rem 0}
+.scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll table{border:0;border-radius:0}
+.row{cursor:pointer}.row:hover td{background:#1b1f27}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--dim)}
+.gate{height:6px;background:#1d2129;border-radius:3px;position:relative;margin:.35rem 0}
+.gate i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px}
+.gate b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.step{border-left:2px solid var(--line);padding:.1rem 0 .5rem .8rem;margin:.1rem 0}
+.step b{font-size:.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:.03em}
+</style>
+<header><b>Memory Desk</b>
+<a href="index.html">Overview</a><a href="incidents.html">Incidents</a>
+<a href="memory.html">Memory inspector</a><a href="meko.html">Meko context</a><a href="explain.html">Explain a decision</a>
+<a href="run.html" class="on">Run it yourself</a></header>
+<main>
+<h1>Run it yourself</h1>
+<p class=note>This page runs the desk's decision loop in your browser: no server, no key, no install. It is the same
+TF-IDF memory and the same 0.34 confidence gate that <code>desk/eval2.py</code> measured, ported to JavaScript and
+diffed against the Python run incident by incident (<span id=parity>200/200 identical</span>, see
+<a href="../data/parity.json">data/parity.json</a>).</p>
+
+<h2>Replay the 200-incident run</h2>
+<div>
+  <button class=primary id=b10>Run 10 incidents</button>
+  <button id=ball>Run all 200</button>
+  <button id=breset>Reset</button>
+</div>
+<div class=kpis>
+  <div class=kpi><div class=v id=k-n>0</div><div class=l>incidents handled</div></div>
+  <div class=kpi><div class=v id=k-solved>0</div><div class=l>solved from memory</div></div>
+  <div class=kpi><div class=v id=k-prec>-</div><div class=l>reuse precision</div></div>
+  <div class=kpi><div class=v id=k-wrong>0</div><div class=l>wrong reuse</div></div>
+  <div class=kpi><div class=v id=k-tok>0</div><div class=l>tokens (modelled)</div></div>
+  <div class=kpi><div class=v id=k-saved>0%</div><div class=l>saved vs no memory</div></div>
+</div>
+<p class=note id=verdict>Click <b>Run 10 incidents</b> to start. Each row is one incident; click a row to see the four
+steps behind its decision.</p>
+
+<div class=grid2>
+  <div>
+    <div class=scroll><table id=rows><thead><tr><th>Incident</th><th>Service</th><th>Symptom</th><th>Score</th><th>Decision</th><th>Tokens</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+    <div class=panel id=trace><span class=note>Select an incident to see its trace.</span></div>
+  </div>
+</div>
+
+<h2>Your own incident</h2>
+<p class=note>Type any service and symptom. The page searches the memory built from the replay above (it builds the
+full 200-incident memory if you have not run the replay yet) and shows the top three candidates, the score each one
+got, and the gate that decided the outcome.</p>
+<div class=grid2>
+  <div><label class=note for=q-service>Service</label><input id=q-service placeholder="orders-db"></div>
+  <div><label class=note for=q-symptom>Symptom</label><input id=q-symptom placeholder="orders timing out"></div>
+</div>
+<button class=primary id=ask>Run this incident</button>
+<div class=panel id=answer><span class=note>Nothing run yet.</span></div>
+
+<h2>What this page does and does not do</h2>
+<p class=note>The loop is the measured one: triage reads service and symptom, the investigator searches memory, and
+the fixer only applies a remembered root cause when the search clears the gate. Two honest limits. The token numbers
+are modelled constants (4,200 for an investigation, 600 for a recall), not API bills. And the browser has no model
+key, so when an incident falls below the gate the page says "investigate" and stops there; in the real desk that is
+where the model investigates and the lesson is written back to Meko, which is what <code>desk/bench.py</code> does
+with real Meko calls. Nothing here writes to the memory it is showing you.</p>
+</main>
+<script type=module src="./run.js"></script>

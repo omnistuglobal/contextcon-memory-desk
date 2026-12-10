@@ -127,7 +127,9 @@ def page(run, base):
     js = JS.replace("__DATA__", json.dumps(data))
     return f"""<!doctype html><meta charset=utf-8><title>Explain one decision - ContextCon</title>
 <style>{CSS}</style>
-<header><b>ContextCon</b> <span class=note>shared memory incident desk on Meko</span></header>
+<header><b>ContextCon</b> <span class=note>shared memory incident desk on Meko</span>
+<a href="index.html">Overview</a><a href="incidents.html">Incidents</a><a href="memory.html">Memory inspector</a>
+<a href="meko.html">Meko context</a><a href="run.html">Run it yourself</a></header>
 <main>
 <h1>One decision, explained from its own trace</h1>
 <p class=lede>{run['incidents']} incidents, four agents, one shared memory. Pick an incident and read the whole decision in

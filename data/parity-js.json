@@ -1,0 +1,1209 @@
+{
+ "n": 200,
+ "tokens": 361800,
+ "solved": 136,
+ "wrong": 19,
+ "hits": 155,
+ "records": [
+  {
+   "id": "INC-0001",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0002",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0003",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0004",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0005",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0006",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0007",
+   "action": "investigate",
+   "score": 0.2799512233154949,
+   "evidence": null
+  },
+  {
+   "id": "INC-0008",
+   "action": "investigate",
+   "score": 0.28338123508228785,
+   "evidence": null
+  },
+  {
+   "id": "INC-0009",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0010",
+   "action": "investigate",
+   "score": 0.10727720223594318,
+   "evidence": null
+  },
+  {
+   "id": "INC-0011",
+   "action": "investigate",
+   "score": 0.13754612043755773,
+   "evidence": null
+  },
+  {
+   "id": "INC-0012",
+   "action": "investigate",
+   "score": 0.22441820461824435,
+   "evidence": null
+  },
+  {
+   "id": "INC-0013",
+   "action": "investigate",
+   "score": 0.2274132524006862,
+   "evidence": null
+  },
+  {
+   "id": "INC-0014",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0015",
+   "action": "reuse_rejected",
+   "score": 0.37959740983645046,
+   "evidence": "root cause timezone bug in schedule; fix: store schedule in UTC and convert on display"
+  },
+  {
+   "id": "INC-0016",
+   "action": "reuse",
+   "score": 0.7153070645735957,
+   "evidence": "root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+  },
+  {
+   "id": "INC-0017",
+   "action": "investigate",
+   "score": 0.23449320034535617,
+   "evidence": null
+  },
+  {
+   "id": "INC-0018",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause CDN cache poisoning; fix: purge cache and add vary header"
+  },
+  {
+   "id": "INC-0019",
+   "action": "investigate",
+   "score": 0.33720956035899463,
+   "evidence": null
+  },
+  {
+   "id": "INC-0020",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0021",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0022",
+   "action": "investigate",
+   "score": 0.23923853304881593,
+   "evidence": null
+  },
+  {
+   "id": "INC-0023",
+   "action": "investigate",
+   "score": 0.23597104153466697,
+   "evidence": null
+  },
+  {
+   "id": "INC-0024",
+   "action": "reuse_rejected",
+   "score": 0.5355271325974972,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0025",
+   "action": "reuse_rejected",
+   "score": 0.34841719219726053,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0026",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0027",
+   "action": "reuse_rejected",
+   "score": 0.35470516526518786,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0028",
+   "action": "reuse",
+   "score": 0.4380232578785139,
+   "evidence": "root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+  },
+  {
+   "id": "INC-0029",
+   "action": "investigate",
+   "score": 0.13729541052158253,
+   "evidence": null
+  },
+  {
+   "id": "INC-0030",
+   "action": "investigate",
+   "score": 0.18826989742635775,
+   "evidence": null
+  },
+  {
+   "id": "INC-0031",
+   "action": "investigate",
+   "score": 0.26481472978471393,
+   "evidence": null
+  },
+  {
+   "id": "INC-0032",
+   "action": "investigate",
+   "score": 0,
+   "evidence": null
+  },
+  {
+   "id": "INC-0033",
+   "action": "reuse_rejected",
+   "score": 0.40477317980462546,
+   "evidence": "root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+  },
+  {
+   "id": "INC-0034",
+   "action": "reuse",
+   "score": 0.4303296587887165,
+   "evidence": "root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+  },
+  {
+   "id": "INC-0035",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0036",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0037",
+   "action": "investigate",
+   "score": 0.2176888708649329,
+   "evidence": null
+  },
+  {
+   "id": "INC-0038",
+   "action": "investigate",
+   "score": 0.14184220842628714,
+   "evidence": null
+  },
+  {
+   "id": "INC-0039",
+   "action": "reuse",
+   "score": 0.3429200046915406,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0040",
+   "action": "reuse",
+   "score": 0.3931585526135677,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0041",
+   "action": "investigate",
+   "score": 0.2298722062787641,
+   "evidence": null
+  },
+  {
+   "id": "INC-0042",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0043",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause smtp relay blocked; fix: switch to backup relay and request unblock"
+  },
+  {
+   "id": "INC-0044",
+   "action": "investigate",
+   "score": 0.32519097155566246,
+   "evidence": null
+  },
+  {
+   "id": "INC-0045",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0046",
+   "action": "investigate",
+   "score": 0.3340064840347808,
+   "evidence": null
+  },
+  {
+   "id": "INC-0047",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0048",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0049",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause autoscaler flapping; fix: widen stabilization window to 5m"
+  },
+  {
+   "id": "INC-0050",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0051",
+   "action": "investigate",
+   "score": 0.2340066262082585,
+   "evidence": null
+  },
+  {
+   "id": "INC-0052",
+   "action": "reuse_rejected",
+   "score": 0.3475766238105627,
+   "evidence": "root cause expired API token; fix: rotate token in vault and redeploy"
+  },
+  {
+   "id": "INC-0053",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause autoscaler flapping; fix: widen stabilization window to 5m"
+  },
+  {
+   "id": "INC-0054",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0055",
+   "action": "reuse",
+   "score": 0.5615503702844589,
+   "evidence": "root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+  },
+  {
+   "id": "INC-0056",
+   "action": "investigate",
+   "score": 0.19535543442746436,
+   "evidence": null
+  },
+  {
+   "id": "INC-0057",
+   "action": "reuse_rejected",
+   "score": 0.444128077657875,
+   "evidence": "root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+  },
+  {
+   "id": "INC-0058",
+   "action": "reuse_rejected",
+   "score": 0.40671257652224957,
+   "evidence": "root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+  },
+  {
+   "id": "INC-0059",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause autoscaler flapping; fix: widen stabilization window to 5m"
+  },
+  {
+   "id": "INC-0060",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image"
+  },
+  {
+   "id": "INC-0061",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0062",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0063",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause long running lock; fix: kill blocker session and add lock_timeout 5s"
+  },
+  {
+   "id": "INC-0064",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0065",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0066",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause timezone bug in schedule; fix: store schedule in UTC and convert on display"
+  },
+  {
+   "id": "INC-0067",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0068",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0069",
+   "action": "investigate",
+   "score": 0.32378748017239806,
+   "evidence": null
+  },
+  {
+   "id": "INC-0070",
+   "action": "investigate",
+   "score": 0.2587606089513611,
+   "evidence": null
+  },
+  {
+   "id": "INC-0071",
+   "action": "reuse_rejected",
+   "score": 0.35285645569079427,
+   "evidence": "root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+  },
+  {
+   "id": "INC-0072",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0073",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0074",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause vendor api schema change; fix: update parser to v3 fields and add contract test"
+  },
+  {
+   "id": "INC-0075",
+   "action": "investigate",
+   "score": 0.2759302361116415,
+   "evidence": null
+  },
+  {
+   "id": "INC-0076",
+   "action": "investigate",
+   "score": 0.32970463985993653,
+   "evidence": null
+  },
+  {
+   "id": "INC-0077",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0078",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0079",
+   "action": "investigate",
+   "score": 0.301757933047011,
+   "evidence": null
+  },
+  {
+   "id": "INC-0080",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause sso metadata expired; fix: refresh idp metadata and schedule renewal"
+  },
+  {
+   "id": "INC-0081",
+   "action": "reuse_rejected",
+   "score": 0.36132255708354216,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0082",
+   "action": "reuse_rejected",
+   "score": 0.49201035360684253,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0083",
+   "action": "investigate",
+   "score": 0.22861775216120342,
+   "evidence": null
+  },
+  {
+   "id": "INC-0084",
+   "action": "reuse",
+   "score": 0.3627043725896403,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0085",
+   "action": "reuse_rejected",
+   "score": 0.5661389659266749,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0086",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0087",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0088",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+  },
+  {
+   "id": "INC-0089",
+   "action": "reuse_rejected",
+   "score": 0.4125042584044284,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0090",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image"
+  },
+  {
+   "id": "INC-0091",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0092",
+   "action": "reuse_rejected",
+   "score": 0.5210834799524157,
+   "evidence": "root cause vendor api schema change; fix: update parser to v3 fields and add contract test"
+  },
+  {
+   "id": "INC-0093",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0094",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0095",
+   "action": "investigate",
+   "score": 0.24130013462239902,
+   "evidence": null
+  },
+  {
+   "id": "INC-0096",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+  },
+  {
+   "id": "INC-0097",
+   "action": "investigate",
+   "score": 0.2891820629544416,
+   "evidence": null
+  },
+  {
+   "id": "INC-0098",
+   "action": "reuse_rejected",
+   "score": 0.34029396596864037,
+   "evidence": "root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+  },
+  {
+   "id": "INC-0099",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0100",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0101",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0102",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0103",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause clock skew between nodes; fix: enable chrony and resync nodes"
+  },
+  {
+   "id": "INC-0104",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0105",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause smtp relay blocked; fix: switch to backup relay and request unblock"
+  },
+  {
+   "id": "INC-0106",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0107",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause expired API token; fix: rotate token in vault and redeploy"
+  },
+  {
+   "id": "INC-0108",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0109",
+   "action": "reuse_rejected",
+   "score": 0.5600920198550424,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0110",
+   "action": "reuse_rejected",
+   "score": 0.34283354642775965,
+   "evidence": "root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout"
+  },
+  {
+   "id": "INC-0111",
+   "action": "investigate",
+   "score": 0.30557872911910755,
+   "evidence": null
+  },
+  {
+   "id": "INC-0112",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0113",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause disk full on log volume; fix: expand volume and enable log rotation"
+  },
+  {
+   "id": "INC-0114",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause autoscaler flapping; fix: widen stabilization window to 5m"
+  },
+  {
+   "id": "INC-0115",
+   "action": "investigate",
+   "score": 0.2952187355106294,
+   "evidence": null
+  },
+  {
+   "id": "INC-0116",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0117",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause long running lock; fix: kill blocker session and add lock_timeout 5s"
+  },
+  {
+   "id": "INC-0118",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image"
+  },
+  {
+   "id": "INC-0119",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause gpu driver mismatch; fix: pin driver 550 and rebuild node image"
+  },
+  {
+   "id": "INC-0120",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0121",
+   "action": "investigate",
+   "score": 0.30690328206405537,
+   "evidence": null
+  },
+  {
+   "id": "INC-0122",
+   "action": "investigate",
+   "score": 0.25327889871135306,
+   "evidence": null
+  },
+  {
+   "id": "INC-0123",
+   "action": "investigate",
+   "score": 0.25240041987456424,
+   "evidence": null
+  },
+  {
+   "id": "INC-0124",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause timezone bug in schedule; fix: store schedule in UTC and convert on display"
+  },
+  {
+   "id": "INC-0125",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0126",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause clock skew between nodes; fix: enable chrony and resync nodes"
+  },
+  {
+   "id": "INC-0127",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0128",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0129",
+   "action": "investigate",
+   "score": 0.23020935601328743,
+   "evidence": null
+  },
+  {
+   "id": "INC-0130",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0131",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0132",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+  },
+  {
+   "id": "INC-0133",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0134",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause vendor api schema change; fix: update parser to v3 fields and add contract test"
+  },
+  {
+   "id": "INC-0135",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0136",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0137",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0138",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0139",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0140",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0141",
+   "action": "reuse",
+   "score": 0.3849107841522423,
+   "evidence": "root cause hot partition key; fix: salt the partition key and rebalance"
+  },
+  {
+   "id": "INC-0142",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause hot partition key; fix: salt the partition key and rebalance"
+  },
+  {
+   "id": "INC-0143",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause smtp relay blocked; fix: switch to backup relay and request unblock"
+  },
+  {
+   "id": "INC-0144",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+  },
+  {
+   "id": "INC-0145",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0146",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0147",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0148",
+   "action": "reuse",
+   "score": 0.35754218109073005,
+   "evidence": "root cause bad schema migration; fix: revert migration 0042 and re-run with lock timeout"
+  },
+  {
+   "id": "INC-0149",
+   "action": "reuse",
+   "score": 0.41514058635518436,
+   "evidence": "root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+  },
+  {
+   "id": "INC-0150",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause password hash cost too high; fix: lower bcrypt cost to 11 and move hashing to worker pool"
+  },
+  {
+   "id": "INC-0151",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0152",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause memory leak in cache layer; fix: pin client lib 2.4.1 and restart rolling"
+  },
+  {
+   "id": "INC-0153",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0154",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0155",
+   "action": "reuse",
+   "score": 0.3634443307418867,
+   "evidence": "root cause expired API token; fix: rotate token in vault and redeploy"
+  },
+  {
+   "id": "INC-0156",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  },
+  {
+   "id": "INC-0157",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0158",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause smtp relay blocked; fix: switch to backup relay and request unblock"
+  },
+  {
+   "id": "INC-0159",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0160",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0161",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0162",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0163",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0164",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0165",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0166",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0167",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0168",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0169",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0170",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+  },
+  {
+   "id": "INC-0171",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0172",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0173",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0174",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause retention job deleted live data; fix: restore from snapshot and scope retention to cold tier"
+  },
+  {
+   "id": "INC-0175",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause clock skew between nodes; fix: enable chrony and resync nodes"
+  },
+  {
+   "id": "INC-0176",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause expired TLS cert; fix: rotate cert via cert-manager, restart gateway pods"
+  },
+  {
+   "id": "INC-0177",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause expired API token; fix: rotate token in vault and redeploy"
+  },
+  {
+   "id": "INC-0178",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause connection pool exhausted; fix: raise pool max to 80 and add idle timeout"
+  },
+  {
+   "id": "INC-0179",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause DNS TTL misconfig; fix: set TTL to 60s and flush resolvers"
+  },
+  {
+   "id": "INC-0180",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0181",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0182",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause clock skew between nodes; fix: enable chrony and resync nodes"
+  },
+  {
+   "id": "INC-0183",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0184",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0185",
+   "action": "reuse",
+   "score": 0.9999999999999998,
+   "evidence": "root cause upstream keepalive mismatch; fix: set keepalive_timeout below upstream idle timeout"
+  },
+  {
+   "id": "INC-0186",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause sso metadata expired; fix: refresh idp metadata and schedule renewal"
+  },
+  {
+   "id": "INC-0187",
+   "action": "reuse_rejected",
+   "score": 0.5658900174602006,
+   "evidence": "root cause bad feature flag rollout; fix: roll back flag search_v2 to 0 percent"
+  },
+  {
+   "id": "INC-0188",
+   "action": "investigate",
+   "score": 0.19621660954962228,
+   "evidence": null
+  },
+  {
+   "id": "INC-0189",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause autoscaler flapping; fix: widen stabilization window to 5m"
+  },
+  {
+   "id": "INC-0190",
+   "action": "reuse_rejected",
+   "score": 0.4484458447453141,
+   "evidence": "root cause sso metadata expired; fix: refresh idp metadata and schedule renewal"
+  },
+  {
+   "id": "INC-0191",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause smtp relay blocked; fix: switch to backup relay and request unblock"
+  },
+  {
+   "id": "INC-0192",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause poison message in topic; fix: move message to dead-letter queue and add schema check"
+  },
+  {
+   "id": "INC-0193",
+   "action": "reuse",
+   "score": 1.0000000000000002,
+   "evidence": "root cause hot partition key; fix: salt the partition key and rebalance"
+  },
+  {
+   "id": "INC-0194",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause origin shield down; fix: fail over to second shield and open vendor ticket"
+  },
+  {
+   "id": "INC-0195",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause cron overlap; fix: add lock so runs cannot overlap and stagger schedule"
+  },
+  {
+   "id": "INC-0196",
+   "action": "investigate",
+   "score": 0.28815846681448104,
+   "evidence": null
+  },
+  {
+   "id": "INC-0197",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause password hash cost too high; fix: lower bcrypt cost to 11 and move hashing to worker pool"
+  },
+  {
+   "id": "INC-0198",
+   "action": "reuse",
+   "score": 1,
+   "evidence": "root cause rate limit misconfig; fix: raise per-client limit to 200 rps and add burst bucket"
+  },
+  {
+   "id": "INC-0199",
+   "action": "reuse",
+   "score": 0.5374727787478197,
+   "evidence": "root cause disk full on log volume; fix: expand volume and enable log rotation"
+  },
+  {
+   "id": "INC-0200",
+   "action": "reuse",
+   "score": 0.9999999999999999,
+   "evidence": "root cause queue consumer lag; fix: scale consumers to 6 and fix poison message"
+  }
+ ]
+}
