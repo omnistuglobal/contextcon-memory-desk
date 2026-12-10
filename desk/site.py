@@ -27,11 +27,11 @@ summary{cursor:pointer}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monos
 
 NAV = """<header><b>Memory Desk</b>
 <a href="index.html" class="{a}">Overview</a><a href="incidents.html" class="{b}">Incidents</a>
-<a href="memory.html" class="{c}">Memory inspector</a><a href="explain.html" class="{d}">Explain a decision</a></header>"""
+<a href="memory.html" class="{c}">Memory inspector</a><a href="meko.html" class="{e}">Meko context</a><a href="explain.html" class="{d}">Explain a decision</a></header>"""
 
 
 def page(title, body, on):
-    nav = NAV.format(a="on" if on == "index" else "", b="on" if on == "incidents" else "", c="on" if on == "memory" else "", d="on" if on == "explain" else "")
+    nav = NAV.format(a="on" if on == "index" else "", b="on" if on == "incidents" else "", c="on" if on == "memory" else "", d="on" if on == "explain" else "", e="on" if on == "meko" else "")
     return f"""<!doctype html><html lang=en><meta charset=utf-8><title>{html.escape(title)}</title>
 <meta name=viewport content="width=device-width,initial-scale=1"><style>{CSS}</style>{nav}<main>{body}</main></html>"""
 
@@ -161,6 +161,54 @@ q.oninput=()=>{{const s=q.value.toLowerCase();
 for(const d of document.querySelectorAll('details')){{d.style.display=d.textContent.toLowerCase().includes(s)?'':'none';}}}};
 </script>"""
 
+    # ---- meko context page
+    try:
+        deep = json.load(open("data/eval3.json")); floors = json.load(open("data/floors3.json"))
+        unf = json.load(open("data/eval3-unfiltered.json"))
+    except Exception:
+        deep = None
+    meko = ""
+    if deep:
+        mem_only = next((r for r in runs if r["condition"].startswith("shared Meko memory")), None)
+        def row(name, r, note):
+            return (f'<tr><td>{html.escape(name)}</td><td class=n>{r["incidents"]}</td><td class=n>{r["solved_pct"]}%</td>'
+                    f'<td class=n>{r["precision"] if r["precision"] is not None else "-"}</td><td class=n>{r["wrong_reuse"]}</td>'
+                    f'<td class=n>{r["tokens_per_incident"]:,}</td><td class=n>{r.get("saved_pct_vs_none", round(100 * (1 - r["tokens_per_incident"] / 4200), 1))}%</td>'
+                    f'<td class=note>{note}</td></tr>')
+        best = max(floors["rows"], key=lambda r: (r["precision"] or 0) * (r["solved_pct"] > 15))
+        rows2 = ""
+        if mem_only:
+            rows2 += row("memory only (memory_search)", mem_only, "the earlier build")
+        rows2 += row("full context, no lesson filter", unf, "context_search over memory, knowledge base and conversation cache")
+        rows2 += row("full context, lesson filter", deep, "only candidates that state a root cause and a fix are reusable")
+        rows2 += f'<tr><td>full context, lesson filter, floor {best["floor"]:.2f}</td><td class=n>{deep["incidents"]}</td><td class=n>{best["solved_pct"]}%</td><td class=n>{best["precision"]}</td><td class=n>{best["wrong"]}</td><td class=n>{best["tokens_per_incident"]:,}</td><td class=n>{best["saved_pct"]}%</td><td class=note>high-precision operating point</td></tr>'
+        floor_rows = "".join(f'<tr><td class=n>{r["floor"]:.2f}</td><td class=n>{r["solved_pct"]}%</td><td class=n>{r["precision"] if r["precision"] is not None else "-"}</td><td class=n>{r["wrong"]}</td><td class=n>{r["saved_pct"]}%</td></tr>' for r in floors["rows"])
+        art = "".join(
+            f'<tr><td class=mono>{html.escape(r["id"])}</td><td>{html.escape(r["service"])}</td><td>{html.escape(r["symptom"])}</td>'
+            f'<td>{html.escape(r["truth"])}</td><td><span class="tag {r["action"]}">{r["action"]}</span></td>'
+            f'<td class=n>{"yes" if r["promoted"] else "no"}</td><td class=mono>{(r["artifact"] or "")[:12]}</td></tr>'
+            for r in deep["records"])
+        meko = f"""<h1>Meko context</h1>
+<p class=note>Beyond storing lessons, the desk uses the rest of Meko: every reviewed fix is promoted into the shared
+knowledge base, and every incident's decision trace is uploaded as an artifact with a content hash a judge can fetch later.
+This page is the measurement of whether that helps.</p>
+<div class=kpis>
+<div class=kpi><div class=v>{deep["promoted"]}</div><div class=l>lessons promoted into the knowledge base</div></div>
+<div class=kpi><div class=v>{deep["artifacts"]}</div><div class=l>decision traces stored as artifacts</div></div>
+<div class=kpi><div class=v>{deep["conversation_turns"]}</div><div class=l>incidents logged as conversation turns</div></div>
+</div>
+<h2>Before and after</h2>
+<table><tr><th>Condition</th><th>Incidents</th><th>Solved</th><th>Precision</th><th>Wrong reuse</th><th>Tokens / incident</th><th>Saved</th><th>What changed</th></tr>{rows2}</table>
+<p class=note>The honest result: the richer context is <b>worse</b> at reuse than plain memory search until candidates are
+filtered to ones that actually state a lesson. Conversation-cache hits look like the alert but carry no root cause, so they
+get reused and then rejected. Filtering fixes most of that; the knowledge base and artifacts buy auditability, not accuracy.</p>
+<h2>Floor calibration for the full context</h2>
+<table><tr><th>Floor</th><th>Solved</th><th>Precision</th><th>Wrong reuse</th><th>Tokens saved</th></tr>{floor_rows}</table>
+<h2>Trace artifacts</h2>
+<table><tr><th>Incident</th><th>Service</th><th>Symptom</th><th>Root cause</th><th>Decision</th><th>Promoted</th><th>Artifact hash</th></tr>{art}</table>
+<p class=note>Each hash is the SHA-256 Meko returned from <code>artifact_put</code>; the same incident can be fetched with
+<code>artifact_get</code>, which is what a judge or an auditor would do.</p>"""
+        open("docs/meko.html", "w").write(page("Meko context", meko, "meko"))
     open("docs/index.html", "w").write(page("Memory Desk", overview, "index"))
     open("docs/incidents.html", "w").write(page("Incident timeline", incidents, "incidents"))
     open("docs/memory.html", "w").write(page("Memory inspector", memory, "memory"))
