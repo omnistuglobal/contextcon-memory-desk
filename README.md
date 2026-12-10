@@ -64,3 +64,29 @@ Findings:
 `docs/` holds a generated static site: `index.html` (conditions, cumulative token curve, per-root-cause table, gate calibration),
 `incidents.html` (every incident with its decision, filterable), `memory.html` (memory inspector: stored text, which team stored it,
 which later incidents recalled it) and `explain.html` (why the desk made one decision). Regenerate with `python3 desk/site.py`.
+
+## Meko context: knowledge and artifacts (`desk/memocontext.py`, `desk/desk2.py`)
+
+The desk now uses more of Meko than a memory list:
+
+- `context_search` retrieves across memory, the knowledge base and the conversation cache in one call.
+- `memory_promote` turns every reviewed fix into shared knowledge, not one agent's private note.
+- `artifact_put` stores each incident's decision trace as a file with a SHA-256 content hash, fetchable with `artifact_get`.
+- `conversation_add_message` and `track_token_usage` log the incident and what it cost, so a run is readable afterwards.
+
+Measured on the same 40 incidents, `python3 desk/eval3.py --n 40`:
+
+| Condition | Solved | Precision | Wrong reuse | Tokens / incident | Saved |
+|---|---|---|---|---|---|
+| memory only (`memory_search`) | 52.5% | 0.525 | 19 | 2,595 | 38.2% |
+| full context, no lesson filter | 35.0% | 0.350 | 26 | 3,330 | 20.7% |
+| full context, lesson filter | 47.5% | 0.475 | 21 | 2,805 | 33.2% |
+| full context, lesson filter, floor 0.65 | 20.0% | 0.889 | 1 | 3,495 | 16.8% |
+
+The honest result: the richer context is **worse at reuse** than plain memory search until candidates are filtered to ones
+that actually state a lesson. Conversation-cache hits look exactly like the alert but carry no root cause, so they get reused
+and then rejected. The lesson filter recovers most of that gap, and a higher floor buys precision at the cost of reuse. The
+knowledge base and artifacts buy auditability (40 promoted lessons, 40 trace artifacts, every one openable by hash), not accuracy.
+
+The dashboard page `docs/meko.html` shows all of it: before and after, the floor sweep for the full context, and the artifact
+table with content hashes.
