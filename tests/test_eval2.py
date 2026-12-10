@@ -20,7 +20,8 @@ def test_lexical_memory_beats_no_memory():
     assert mem["tokens"] < none["tokens"] * 0.8
     assert mem["solved_from_memory"] >= 12
     assert 0 < mem["precision"] <= 1
-    assert mem["tokens"] == mem["solved_from_memory"] * RECALL + (60 - mem["solved_from_memory"]) * INVESTIGATE + mem["wrong_reuse"] * (RECALL + INVESTIGATE)
+    inv = 60 - mem["solved_from_memory"] - mem["wrong_reuse"]
+    assert mem["tokens"] == mem["solved_from_memory"] * RECALL + mem["wrong_reuse"] * (RECALL + INVESTIGATE) + inv * INVESTIGATE
 
 def test_shared_beats_isolated():
     incs = incidents(120)
