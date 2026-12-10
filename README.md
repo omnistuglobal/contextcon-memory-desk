@@ -4,6 +4,15 @@ Four agents (triage, investigator, fixer, reviewer) handle incidents on top of o
 
 Built for ContextCon. Themes: **Never Solve It Twice** and **Show Your Work**.
 
+**Live pages (GitHub Pages):** [start here](https://omnistuglobal.github.io/contextcon-memory-desk/) ·
+[one decision explained from its trace](https://omnistuglobal.github.io/contextcon-memory-desk/explain.html) ·
+[every incident](https://omnistuglobal.github.io/contextcon-memory-desk/incidents.html) ·
+[memory inspector](https://omnistuglobal.github.io/contextcon-memory-desk/memory.html) ·
+[Meko before/after](https://omnistuglobal.github.io/contextcon-memory-desk/meko.html)
+
+If you read one page, read the trace page: it shows the alert, the `context_search` call, the score it returned,
+the floor that decided reuse or investigation, the fix, and the token cost, for any of the 40 incidents.
+
 ## Results (40 synthetic incidents, 10 recurring root causes)
 | | Without memory | With Meko shared memory |
 |---|---|---|
@@ -61,7 +70,7 @@ Findings:
 
 ## Dashboard
 
-`docs/` holds a generated static site: `index.html` (conditions, cumulative token curve, per-root-cause table, gate calibration),
+`docs/` holds a generated static site: `explain.html` (one decision, step by step, with a picker; built by `desk/trace.py`), `index.html` (conditions, cumulative token curve, per-root-cause table, gate calibration),
 `incidents.html` (every incident with its decision, filterable), `memory.html` (memory inspector: stored text, which team stored it,
 which later incidents recalled it) and `explain.html` (why the desk made one decision). Regenerate with `python3 desk/site.py`.
 
