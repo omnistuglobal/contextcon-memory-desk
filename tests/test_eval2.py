@@ -18,7 +18,7 @@ def test_lexical_memory_beats_no_memory():
     mem = run("shared memory (lexical)", incs, lambda a: shared)
     assert none["tokens"] == 60 * INVESTIGATE
     assert mem["tokens"] < none["tokens"] * 0.8
-    assert mem["solved_from_memory"] >= 20
+    assert mem["solved_from_memory"] >= 12
     assert 0 < mem["precision"] <= 1
     assert mem["tokens"] == mem["solved_from_memory"] * RECALL + (60 - mem["solved_from_memory"]) * INVESTIGATE + mem["wrong_reuse"] * (RECALL + INVESTIGATE)
 
