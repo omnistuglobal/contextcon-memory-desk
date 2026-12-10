@@ -27,6 +27,28 @@ class Lexical:
 
 MEKO_LOG = []
 
+class Consolidated(Lexical):
+    """Same retrieval, but memory is consolidated: a repeated key merges into one entry that counts its confirmations.
+    Stops the store filling with near-duplicates and gives the reviewer a 'seen N times' signal."""
+    def __init__(self, thr=0.34, bonus=0.02):
+        super().__init__(thr); self.bonus, self.counts = bonus, {}
+    def add(self, key, text):
+        if key in self.counts:
+            self.counts[key] += 1; return
+        self.counts[key] = 1; self.items.append((key, text))
+    def search(self, q):
+        if not self.items: return None
+        n = len(self.items); df = Counter(w for k, _ in self.items for w in set(TOK(k)))
+        idf = lambda w: math.log((n + 1) / (df.get(w, 0) + 0.5)) + 1
+        def vec(s): c = Counter(TOK(s)); return {w: v * idf(w) for w, v in c.items()}
+        qv = vec(q); qn = math.sqrt(sum(v * v for v in qv.values())) or 1
+        best, bs = None, 0
+        for k, t in self.items:
+            kv = vec(k); kn = math.sqrt(sum(v * v for v in kv.values())) or 1
+            s = sum(qv[w] * kv.get(w, 0) for w in qv) / (qn * kn) + self.bonus * min(self.counts.get(k, 1), 10)
+            if s > bs: best, bs = t, s
+        return best if bs >= self.thr else None
+
 class MekoMem:
     def __init__(self, tag):
         from mekoclient import Meko
@@ -71,6 +93,7 @@ def main():
     teams = {}
     out.append(run("isolated memory per team (lexical)", incs, lambda ag: teams.setdefault(ag, Lexical())))
     shared = Lexical(); out.append(run("shared memory (lexical)", incs, lambda ag: shared))
+    cons = Consolidated(); out.append(run("shared memory, consolidated (lexical)", incs, lambda ag: cons))
     if a.meko:
         sub = incs[:a.meko]; m = MekoMem("eval"); out.append(run(f"shared Meko memory (real, first {a.meko})", sub, lambda ag: m))
     if a.meko and MEKO_LOG:
