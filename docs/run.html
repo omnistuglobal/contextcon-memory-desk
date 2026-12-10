@@ -20,7 +20,13 @@ button:hover{border-color:var(--acc)}button.primary{border-color:var(--acc);colo
 input{width:100%;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:.3rem 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:.8rem 0}
-.scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#rows{table-layout:fixed}
+#rows th:nth-child(1),#rows td:nth-child(1){width:86px}
+#rows th:nth-child(2),#rows td:nth-child(2){width:120px}
+#rows th:nth-child(4),#rows td:nth-child(4){width:64px}
+#rows th:nth-child(5),#rows td:nth-child(5){width:132px}
+#rows th:nth-child(6),#rows td:nth-child(6){width:82px}
 .scroll table{border:0;border-radius:0}
 .row{cursor:pointer}.row:hover td{background:#1b1f27}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--dim)}
@@ -58,14 +64,8 @@ diffed against the Python run incident by incident (<span id=parity>200/200 iden
 <p class=note id=verdict>Click <b>Run 10 incidents</b> to start. Each row is one incident; click a row to see the four
 steps behind its decision.</p>
 
-<div class=grid2>
-  <div>
-    <div class=scroll><table id=rows><thead><tr><th>Incident</th><th>Service</th><th>Symptom</th><th>Score</th><th>Decision</th><th>Tokens</th></tr></thead><tbody></tbody></table></div>
-  </div>
-  <div>
-    <div class=panel id=trace><span class=note>Select an incident to see its trace.</span></div>
-  </div>
-</div>
+<div class=scroll><table id=rows><thead><tr><th>Incident</th><th>Service</th><th>Symptom</th><th>Score</th><th>Decision</th><th>Tokens</th></tr></thead><tbody></tbody></table></div>
+<div class=panel id=trace><span class=note>Select an incident to see its trace.</span></div>
 
 <h2>Your own incident</h2>
 <p class=note>Type any service and symptom. The page searches the memory built from the replay above (it builds the
